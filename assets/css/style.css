@@ -75,7 +75,7 @@ h6 {
   left: 0;
   bottom: 0;
   width: 300px;
-  transition: left 0.5s ease-in-out;
+  transition: left 0.5s ease-in-out, width 0.3s ease-in-out;
   z-index: 9997;
   padding: 0 15px 20px;
   background: #040b14;
@@ -134,6 +134,7 @@ h6 {
 
 #main {
   margin-left: 300px;
+  transition: margin-left 0.3s ease-in-out;
 }
 
 .container,
@@ -238,6 +239,81 @@ h6 {
 
 .mobile-nav-active #header {
   left: 0;
+}
+
+.sidebar-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #212431;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s, right 0.3s ease-in-out;
+}
+
+.sidebar-toggle:hover {
+  background: #149ddd;
+}
+
+.sidebar-expand-icon {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-collapse-icon {
+  display: none;
+}
+
+body.sidebar-collapsed .sidebar-expand-icon {
+  display: inline-block;
+}
+
+@media (min-width: 1200px) {
+  body.sidebar-collapsed #header {
+    width: 72px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  body.sidebar-collapsed .sidebar-toggle {
+    right: 21px;
+  }
+
+  body.sidebar-collapsed #main {
+    margin-left: 72px;
+  }
+
+  body.sidebar-collapsed #header .profile img {
+    width: 50px;
+    margin: 12px auto;
+    border-width: 4px;
+  }
+
+  body.sidebar-collapsed #header .profile h1,
+  body.sidebar-collapsed #header .profile .social-links,
+  body.sidebar-collapsed .nav-menu span {
+    display: none;
+  }
+
+  body.sidebar-collapsed .nav-menu {
+    padding-top: 10px;
+  }
+
+  body.sidebar-collapsed .nav-menu a {
+    justify-content: center;
+    padding: 12px 0;
+  }
+
+  body.sidebar-collapsed .nav-menu a i {
+    padding-right: 0;
+  }
 }
 
 @media (max-height: 700px) {

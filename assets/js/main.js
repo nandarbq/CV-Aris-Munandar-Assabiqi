@@ -98,6 +98,19 @@
     this.classList.toggle('bi-x')
   })
 
+  on('click', '.sidebar-toggle', function() {
+    if (window.matchMedia('(min-width: 1200px)').matches) {
+      let collapsed = select('body').classList.toggle('sidebar-collapsed')
+      this.setAttribute('aria-expanded', String(!collapsed))
+      this.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Minimize sidebar')
+    } else {
+      select('body').classList.remove('mobile-nav-active')
+      let toggle = select('.mobile-nav-toggle')
+      toggle.classList.add('bi-list')
+      toggle.classList.remove('bi-x')
+    }
+  })
+
   /**
    * Scrool with ofset on links with a class name .scrollto
    */
