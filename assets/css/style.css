@@ -85,6 +85,7 @@ h6 {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: #2c2f3f transparent;
+  scrollbar-gutter: stable;
 }
 
 #header .profile img {
@@ -92,6 +93,7 @@ h6 {
   display: block;
   width: 120px;
   border: 8px solid #2c2f3f;
+  transition: width 0.3s ease-in-out, margin 0.3s ease-in-out;
 }
 
 #header .profile h1 {
@@ -130,6 +132,15 @@ h6 {
   background: #149ddd;
   color: #fff;
   text-decoration: none;
+}
+
+#header .profile h1,
+#header .profile .social-links,
+.nav-menu span {
+  max-width: 300px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out, max-width 0.3s ease-in-out;
 }
 
 #main {
@@ -292,14 +303,33 @@ body.sidebar-collapsed .sidebar-expand-icon {
 
   body.sidebar-collapsed #header .profile img {
     width: 50px;
-    margin: 12px auto;
+    margin: 54px auto 12px;
     border-width: 4px;
   }
 
   body.sidebar-collapsed #header .profile h1,
   body.sidebar-collapsed #header .profile .social-links,
   body.sidebar-collapsed .nav-menu span {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  body.sidebar-collapsed #footer {
+    width: 72px;
+    padding: 12px 4px;
+  }
+
+  body.sidebar-collapsed #footer .container {
     display: none;
+  }
+
+  body.sidebar-collapsed #footer::after {
+    content: "\00a9";
+    display: block;
+    text-align: center;
+    font-size: 12px;
   }
 
   body.sidebar-collapsed .nav-menu {
@@ -1293,6 +1323,7 @@ section {
   width: 300px;
   z-index: 9999;
   background: #040b14;
+  transition: width 0.3s ease-in-out;
 }
 
 #footer .copyright {
